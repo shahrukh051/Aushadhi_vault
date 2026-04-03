@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aushadhi Vault - Admin Inventory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#65394b",
+                    "on-secondary-container": "#740041",
+                    "primary-fixed-dim": "#ffb0cc",
+                    "surface-tint": "#b8006c",
+                    "on-secondary-fixed": "#3e0020",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffd9e4",
+                    "surface": "#f9f9f9",
+                    "on-background": "#1a1c1c",
+                    "inverse-on-surface": "#f1f1f1",
+                    "tertiary-container": "#996679",
+                    "on-surface-variant": "#594048",
+                    "secondary": "#a82d68",
+                    "primary-fixed": "#ffd9e4",
+                    "surface-container-low": "#f3f3f3",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e2e2e2",
+                    "surface-container-high": "#e8e8e8",
+                    "primary": "#b30069",
+                    "on-primary-fixed-variant": "#8d0051",
+                    "surface-bright": "#f9f9f9",
+                    "outline": "#8d6f79",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#e1bdc8",
+                    "on-surface": "#1a1c1c",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#e2e2e2",
+                    "tertiary": "#7d4e60",
+                    "secondary-fixed-dim": "#ffb0cc",
+                    "on-secondary-fixed-variant": "#890f50",
+                    "inverse-primary": "#ffb0cc",
+                    "surface-container": "#eeeeee",
+                    "secondary-fixed": "#ffd9e4",
+                    "surface-dim": "#dadada",
+                    "on-primary-container": "#fffbff",
+                    "on-primary-fixed": "#3e0021",
+                    "primary-container": "#df0e84",
+                    "background": "#f9f9f9",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#f2b6cb",
+                    "on-tertiary-fixed": "#330f1f",
+                    "inverse-surface": "#2f3131",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#ff73ae"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- Top App Bar -->
+<header class="bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-sm shadow-pink-900/5 flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white overflow-hidden">
+<img alt="Admin Profile" data-alt="professional portrait of a medical administrator in a clean white environment with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHboeFSOIl_upauhNScI9ifw8cckma8oGHhcFwWKPIH8M5e6DBvUes3--Ys1wFe44D_LUe3UqS38wa7MEWuyZUSQdpo95ztQwYQE5QSXkZiTRhjKYU98US-AlSLXRu8ud8vhdwK6bxfn2M2rMd4I77KO13RvJbVcycXyD1dC_WTbywVyGz8cx3h9VrmVCs5AQP_oGjpp_oLXbJIi0RIDqmVkyJ6CI6osg5i2fUSJrd9YPcYS0DXxLj7btkk7xv3-F4vTz86l7qO-A"/>
+</div>
+<span class="text-xl font-black text-pink-800 dark:text-pink-300 tracking-tight">Aushadhi Vault</span>
+</div>
+<div class="flex items-center gap-4">
+<button onclick="logout()" class="material-symbols-outlined text-stone-500 hover:bg-pink-50 transition-colors p-2 rounded-full" data-icon="logout">logout</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 pt-8 space-y-8">
+<!-- Header Actions -->
+<section class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div>
+<h1 class="text-3xl font-extrabold text-on-secondary-container tracking-tight">Inventory Management</h1>
+<p class="text-on-surface-variant font-medium mt-1">Monitor and manage pharmaceutical stock levels.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="bg-white border-2 border-primary text-primary font-bold px-6 py-3 rounded-full flex items-center gap-2 hover:bg-pink-50 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    Add Medicine
+                </button>
+<button class="bg-gradient-to-br from-pink-600 to-pink-500 text-white font-bold px-6 py-3 rounded-full flex items-center gap-2 shadow-lg shadow-pink-500/20 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+                    Restock All Low Stock
+                </button>
+</div>
+</section>
+<!-- Alert Banner -->
+<div class="bg-error-container/30 border-l-4 border-error rounded-r-lg p-5 flex items-center justify-between group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center text-error">
+<span class="material-symbols-outlined" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div>
+<h4 class="font-bold text-on-error-container">3 medicines low on stock — Restock recommended</h4>
+<p class="text-sm text-on-error-container/80">Critical levels detected in Compartments A1, B4, and C2.</p>
+</div>
+</div>
+<button class="text-error font-bold text-sm uppercase tracking-wider hover:underline px-4 py-2">View Alerts</button>
+</div>
+<!-- Inventory Table Section -->
+<section class="bg-surface-container-lowest rounded-lg overflow-hidden shadow-sm">
+<div class="p-6 border-b border-surface-container flex justify-between items-center bg-white">
+<h3 class="font-bold text-on-secondary-container flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="list_alt">list_alt</span>
+                    Active Inventory
+                </h3>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-sm focus:ring-2 focus:ring-primary/20 w-64" placeholder="Search medicines..." type="text"/>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50 text-on-surface-variant text-xs uppercase tracking-widest font-bold">
+<th class="px-6 py-4">Compartment</th>
+<th class="px-6 py-4">Name</th>
+<th class="px-6 py-4">Category</th>
+<th class="px-6 py-4">Dosage</th>
+<th class="px-6 py-4 text-center">Stock Qty</th>
+<th class="px-6 py-4 text-center">Min Alert</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody id="inventory-table" class="divide-y divide-surface-container">
+<!-- Populated by JS -->
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 bg-surface-container-low/30 text-xs text-on-surface-variant font-medium flex justify-between items-center">
+<span>Showing 4 of 24 medicines</span>
+<div class="flex gap-2">
+<button class="px-3 py-1 rounded border border-outline-variant hover:bg-white transition-all">Previous</button>
+<button class="px-3 py-1 rounded bg-primary text-white font-bold">1</button>
+<button class="px-3 py-1 rounded border border-outline-variant hover:bg-white transition-all">2</button>
+<button class="px-3 py-1 rounded border border-outline-variant hover:bg-white transition-all">Next</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Restock Modal (Overlay Mockup) -->
+<div id="restock-modal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-6 bg-stone-900/40 backdrop-blur-sm">
+<div class="bg-white rounded-lg shadow-2xl w-full max-w-md overflow-hidden animate-in fade-in zoom-in duration-300">
+<div class="p-6 border-b border-surface-container">
+<div class="flex justify-between items-start">
+<h2 class="text-2xl font-extrabold text-on-secondary-container">Restock Medicine</h2>
+<button onclick="closeModal()" class="text-stone-400 hover:text-stone-600"><span class="material-symbols-outlined" data-icon="close">close</span></button>
+</div>
+<p class="text-on-surface-variant text-sm mt-1">Refilling inventory for Vault Compartment A1</p>
+</div>
+<div class="p-8 space-y-6">
+<div class="flex items-center gap-4 bg-primary-fixed/30 p-4 rounded-lg">
+<div class="w-12 h-12 bg-white rounded-full flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-3xl" data-icon="medication">medication</span>
+</div>
+<div>
+<div id="modal-med-name" class="font-black text-on-secondary-container leading-none">Metformin HCL</div>
+<div id="modal-med-stock" class="text-sm text-on-secondary-variant mt-1 font-semibold uppercase tracking-wider">Current Stock: 08 units</div>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Quantity to Add</label>
+<div class="relative">
+<input id="restock-qty" class="w-full bg-surface-container border-none rounded-full px-6 py-4 text-xl font-bold text-on-surface focus:ring-2 focus:ring-primary/20" type="number" value="50"/>
+<span class="absolute right-6 top-1/2 -translate-y-1/2 font-bold text-stone-400">units</span>
+</div>
+</div>
+<div class="flex gap-3 pt-2">
+<button onclick="closeModal()" class="flex-1 px-6 py-4 rounded-full font-bold text-on-surface-variant bg-surface-container hover:bg-surface-container-high transition-all">Cancel</button>
+<button onclick="submitRestock()" class="flex-[2] bg-gradient-to-br from-pink-600 to-pink-500 text-white font-bold px-6 py-4 rounded-full shadow-lg shadow-pink-500/30 hover:scale-105 active:scale-95 transition-all">Confirm Restock</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-end px-4 pb-6 pt-2 bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl z-50 rounded-t-[2.5rem] shadow-[0_-4px_24px_rgba(233,30,140,0.08)] border-t border-pink-100/20">
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-pink-500 transition-all scale-110 active:scale-95 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-pink-500 transition-all scale-110 active:scale-95 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider">Prescriptions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-pink-500 transition-all scale-110 active:scale-95 duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider">History</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-gradient-to-br from-pink-600 to-pink-500 text-white rounded-full p-3 mb-2 shadow-lg shadow-pink-500/30 scale-110 active:scale-95 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="person" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider">Profile</span>
+</a>
+</nav>
+<script>
+    const user = JSON.parse(localStorage.getItem('user'));
+    if(!user || user.role !== 'admin') window.location.href = 'index.html';
+
+    function logout() {
+        localStorage.removeItem('user');
+        window.location.href = 'index.html';
+    }
+
+    let activeMedId = null;
+
+    async function loadInventory() {
+        try {
+            const res = await fetch('http://localhost:8000/api/inventory');
+            const data = await res.json();
+            const table = document.getElementById('inventory-table');
+            table.innerHTML = '';
+            
+            data.forEach(med => {
+                const isCritical = med.current_stock < med.minimum_stock;
+                const statusClass = isCritical ? 'bg-error-container text-on-error-container' : 'bg-emerald-100 text-emerald-700';
+
+                table.innerHTML += `
+                <tr class="hover:bg-surface-container-low/30 transition-colors">
+                    <td class="px-6 py-5 font-bold text-primary">C-${med.id}</td>
+                    <td class="px-6 py-5">
+                    <div class="font-bold text-on-surface">${med.name}</div>
+                    <div class="text-xs text-on-surface-variant">Medication</div>
+                    </td>
+                    <td class="px-6 py-5"><span class="px-3 py-1 rounded-full bg-stone-100 text-stone-600 text-[10px] font-bold uppercase">Rx</span></td>
+                    <td class="px-6 py-5 text-on-surface-variant">General</td>
+                    <td class="px-6 py-5 text-center">
+                        <span class="px-4 py-1.5 rounded-full ${statusClass} font-black text-sm">${med.current_stock}</span>
+                    </td>
+                    <td class="px-6 py-5 text-center font-medium text-on-surface-variant">${med.minimum_stock}</td>
+                    <td class="px-6 py-5 text-right space-x-1">
+                        <button onclick="openModal(${med.id}, '${med.name}', ${med.current_stock})" class="p-2 text-primary hover:bg-primary-fixed rounded-full transition-all">
+                            <span class="material-symbols-outlined text-lg" data-icon="add_circle">add_circle</span>
+                        </button>
+                    </td>
+                </tr>
+                `;
+            });
+        } catch (e) { console.error(e); }
+    }
+
+    function openModal(id, name, stock) {
+        activeMedId = id;
+        document.getElementById('modal-med-name').innerText = name;
+        document.getElementById('modal-med-stock').innerText = `Current Stock: ${stock} units`;
+        document.getElementById('restock-qty').value = 50;
+        document.getElementById('restock-modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+        document.getElementById('restock-modal').classList.add('hidden');
+    }
+
+    async function submitRestock() {
+        const qty = parseInt(document.getElementById('restock-qty').value);
+        if(!qty || qty <= 0) return alert('Invalid Quantity');
+        
+        try {
+            const res = await fetch(`http://localhost:8000/api/inventory/${activeMedId}/restock`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({quantity_added: qty})
+            });
+            if (res.ok) {
+                closeModal();
+                loadInventory();
+            } else {
+                alert('Restock failed');
+            }
+        } catch(e) {
+            console.error(e);
+        }
+    }
+
+    loadInventory();
+</script>
+</body></html>

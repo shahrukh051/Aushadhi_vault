@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aushadhi Vault — Live Dispense Monitor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #f9f9f9;
+        }
+        h1, h2, h3, h4, .headline {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#65394b",
+                    "on-secondary-container": "#740041",
+                    "primary-fixed-dim": "#ffb0cc",
+                    "surface-tint": "#b8006c",
+                    "on-secondary-fixed": "#3e0020",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffd9e4",
+                    "surface": "#f9f9f9",
+                    "on-background": "#1a1c1c",
+                    "inverse-on-surface": "#f1f1f1",
+                    "tertiary-container": "#996679",
+                    "on-surface-variant": "#594048",
+                    "secondary": "#a82d68",
+                    "primary-fixed": "#ffd9e4",
+                    "surface-container-low": "#f3f3f3",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#e2e2e2",
+                    "surface-container-high": "#e8e8e8",
+                    "primary": "#b30069",
+                    "on-primary-fixed-variant": "#8d0051",
+                    "surface-bright": "#f9f9f9",
+                    "outline": "#8d6f79",
+                    "on-tertiary": "#ffffff",
+                    "outline-variant": "#e1bdc8",
+                    "on-surface": "#1a1c1c",
+                    "on-primary": "#ffffff",
+                    "surface-container-highest": "#e2e2e2",
+                    "tertiary": "#7d4e60",
+                    "secondary-fixed-dim": "#ffb0cc",
+                    "on-secondary-fixed-variant": "#890f50",
+                    "inverse-primary": "#ffb0cc",
+                    "surface-container": "#eeeeee",
+                    "secondary-fixed": "#ffd9e4",
+                    "surface-dim": "#dadada",
+                    "on-primary-container": "#fffbff",
+                    "on-primary-fixed": "#3e0021",
+                    "primary-container": "#df0e84",
+                    "background": "#f9f9f9",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-container": "#fffbff",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed-dim": "#f2b6cb",
+                    "on-tertiary-fixed": "#330f1f",
+                    "inverse-surface": "#2f3131",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#ff73ae"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        }
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface pb-24">
+<!-- Top AppBar (from Shared Components) -->
+<header class="bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-sm shadow-pink-900/5 flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="high quality portrait of a clinical professional with soft bokeh background and bright lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFbkPAE74uXtWM4tGNUKuN-2NUrSXCm2pl-p42bPOfj2FEUFvPNO-Wc4OGD_q7ahoLUVi2CW12RtERq9eu7AsbgJTnT4JW4A4-lggCCJkHKVlM0Opa-fT9KOBz8isdnJWKbLEtDibrf-TKg5-Q7D4hZ_Co9Hf2YDNksVUIjMEgYePB52hrJeMAGLtmqlbv2UH1cdLAYQjAEtSWgi5xMBuqcaGdBgPwMySN7Uu_EIOObwfmgKOseP_Tmo6bH_xY9duBKOK4vemBrOo"/>
+</div>
+<span class="text-xl font-black text-pink-800 dark:text-pink-300 tracking-tight">Aushadhi Vault</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-stone-500 hover:bg-pink-50 transition-colors p-2 rounded-full scale-95 active:scale-90 duration-200">logout</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 pt-6 space-y-8">
+<!-- Live Pipeline Visualization -->
+<section class="bg-surface-container-lowest rounded-lg p-8 shadow-sm relative overflow-hidden">
+<div class="flex justify-between items-center mb-10">
+<div>
+<h2 class="headline text-2xl font-bold text-on-secondary-container">Live Dispense Monitor</h2>
+<p class="text-on-surface-variant font-medium">Session Active: <span class="mono text-primary font-bold">TXN_9928341-AV</span></p>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 bg-green-50 text-green-700 px-4 py-2 rounded-full border border-green-100">
+<span class="material-symbols-outlined text-lg">sensors</span>
+<span class="text-sm font-bold uppercase tracking-wider">IR Sensor OK</span>
+<span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+</div>
+<div class="flex items-center gap-2 bg-green-50 text-green-700 px-4 py-2 rounded-full border border-green-100">
+<span class="material-symbols-outlined text-lg">scale</span>
+<span class="text-sm font-bold uppercase tracking-wider">Load Cell Calibrated</span>
+</div>
+<div class="flex items-center gap-2 bg-pink-50 text-pink-700 px-4 py-2 rounded-full border border-pink-100">
+<span class="material-symbols-outlined text-lg animate-spin" style="animation-duration: 3s;">settings_backup_restore</span>
+<span class="text-sm font-bold uppercase tracking-wider">Servo Active</span>
+</div>
+</div>
+</div>
+<!-- Pipeline Animation Placeholder -->
+<div class="relative flex justify-between items-center px-4">
+<div class="absolute top-1/2 left-0 w-full h-1 bg-surface-container-high -translate-y-1/2 -z-10 rounded-full"></div>
+<div class="absolute top-1/2 left-0 w-2/3 h-1 bg-gradient-to-r from-green-500 to-pink-500 -translate-y-1/2 -z-10 rounded-full transition-all duration-1000"></div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-green-500 text-white flex items-center justify-center shadow-lg shadow-green-200">
+<span class="material-symbols-outlined">check</span>
+</div>
+<span class="text-xs font-bold text-green-600 uppercase tracking-tighter">Auth</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-12 h-12 rounded-full bg-green-500 text-white flex items-center justify-center shadow-lg shadow-green-200">
+<span class="material-symbols-outlined">check</span>
+</div>
+<span class="text-xs font-bold text-green-600 uppercase tracking-tighter">Verification</span>
+</div>
+<div class="flex flex-col items-center gap-3">
+<div class="w-14 h-14 rounded-full bg-gradient-to-br from-primary to-primary-container text-white flex items-center justify-center shadow-xl shadow-pink-200 ring-4 ring-white">
+<span class="material-symbols-outlined animate-pulse">medication</span>
+</div>
+<span class="text-xs font-bold text-primary uppercase tracking-tighter">Dispensing</span>
+</div>
+<div class="flex flex-col items-center gap-3 opacity-40">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Packaging</span>
+</div>
+<div class="flex flex-col items-center gap-3 opacity-40">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<span class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Complete</span>
+</div>
+</div>
+</section>
+<!-- 8-Compartment Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Compartment 1 (Active) -->
+<div class="bg-surface-container-lowest p-6 rounded-lg border-2 border-primary shadow-xl shadow-pink-500/5 relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex justify-between items-start mb-4">
+<span class="text-primary font-black text-3xl opacity-20">01</span>
+<span class="bg-pink-100 text-primary text-[10px] font-black px-2 py-1 rounded uppercase tracking-widest">Active</span>
+</div>
+<h3 class="headline font-bold text-lg text-on-secondary-container leading-tight">Atorvastatin Calcium</h3>
+<p class="text-on-surface-variant text-sm mb-4">40mg Delayed Release</p>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="relative w-8 h-8">
+<div class="absolute inset-0 border-2 border-primary/20 rounded-full"></div>
+<div class="absolute inset-0 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+</div>
+<span class="text-sm font-semibold text-primary">Dispensing...</span>
+</div>
+<div class="bg-surface-container-low p-3 rounded-md">
+<div class="flex justify-between text-[11px] font-bold uppercase text-on-surface-variant mb-1">
+<span>Real-time Weight</span>
+<span class="text-primary">Live</span>
+</div>
+<div class="text-xl font-bold mono">420.55 <span class="text-xs">mg</span></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold uppercase text-on-surface-variant">Stock Level</span>
+<span class="text-[11px] font-bold text-on-surface">14 / 30 units</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-yellow-500 w-[46%] rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Compartment 2 (Queued) -->
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm border border-transparent hover:border-outline-variant transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-black text-3xl opacity-20">02</span>
+<span class="bg-surface-container-low text-on-surface-variant text-[10px] font-black px-2 py-1 rounded uppercase tracking-widest">Queued</span>
+</div>
+<h3 class="headline font-bold text-lg text-on-secondary-container leading-tight">Metformin HCl</h3>
+<p class="text-on-surface-variant text-sm mb-6">500mg Standard</p>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold uppercase text-on-surface-variant">Stock Level</span>
+<span class="text-[11px] font-bold text-on-surface">82 / 100 units</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-green-500 w-[82%] rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Compartment 3 (Queued) -->
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm border border-transparent hover:border-outline-variant transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-black text-3xl opacity-20">03</span>
+<span class="bg-surface-container-low text-on-surface-variant text-[10px] font-black px-2 py-1 rounded uppercase tracking-widest">Queued</span>
+</div>
+<h3 class="headline font-bold text-lg text-on-secondary-container leading-tight">Lisinopril</h3>
+<p class="text-on-surface-variant text-sm mb-6">10mg Tablet</p>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-[11px] font-bold uppercase text-on-surface-variant">Stock Level</span>
+<span class="text-[11px] font-bold text-on-surface">12 / 60 units</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error w-[20%] rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Compartment 4 (Inactive) -->
+<div class="bg-surface-container-low/50 p-6 rounded-lg border border-dashed border-outline-variant group">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-black text-3xl opacity-10">04</span>
+</div>
+<div class="h-32 flex flex-col items-center justify-center text-on-surface-variant/40">
+<span class="material-symbols-outlined text-4xl mb-2">inventory</span>
+<span class="text-xs font-bold uppercase tracking-widest">Empty Slot</span>
+</div>
+</div>
+<!-- Compartment 5-8 (Row 2) -->
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm group">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-black text-3xl opacity-20">05</span>
+<span class="bg-surface-container-low text-on-surface-variant text-[10px] font-black px-2 py-1 rounded uppercase tracking-widest">Queued</span>
+</div>
+<h3 class="headline font-bold text-lg text-on-secondary-container leading-tight">Amlodipine</h3>
+<p class="text-on-surface-variant text-sm mb-6">5mg Caps</p>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full">
+<div class="h-full bg-green-500 w-[95%] rounded-full"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm group">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-black text-3xl opacity-20">06</span>
+<span class="bg-surface-container-low text-on-surface-variant text-[10px] font-black px-2 py-1 rounded uppercase tracking-widest">Queued</span>
+</div>
+<h3 class="headline font-bold text-lg text-on-secondary-container leading-tight">Levothyroxine</h3>
+<p class="text-on-surface-variant text-sm mb-6">100mcg</p>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full">
+<div class="h-full bg-green-500 w-[60%] rounded-full"></div>
+</div>
+</div>
+<div class="bg-surface-container-low/50 p-6 rounded-lg border border-dashed border-outline-variant group">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-black text-3xl opacity-10">07</span>
+</div>
+<div class="h-32 flex flex-col items-center justify-center text-on-surface-variant/40 text-center">
+<span class="material-symbols-outlined text-4xl mb-2">lock</span>
+<span class="text-xs font-bold uppercase tracking-widest">Restricted Access</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-lg shadow-sm group">
+<div class="flex justify-between items-start mb-4">
+<span class="text-on-surface-variant font-black text-3xl opacity-20">08</span>
+<span class="bg-surface-container-low text-on-surface-variant text-[10px] font-black px-2 py-1 rounded uppercase tracking-widest">Queued</span>
+</div>
+<h3 class="headline font-bold text-lg text-on-secondary-container leading-tight">Gabapentin</h3>
+<p class="text-on-surface-variant text-sm mb-6">300mg</p>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full">
+<div class="h-full bg-green-500 w-[78%] rounded-full"></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Success Popup Overlay (Demonstration Modal) -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center bg-on-surface/40 backdrop-blur-sm px-4">
+<div class="bg-white rounded-lg p-10 max-w-md w-full shadow-2xl shadow-pink-900/20 text-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-green-400 to-green-600"></div>
+<div class="w-24 h-24 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-6">
+<span class="material-symbols-outlined text-green-500 text-6xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h2 class="headline text-3xl font-black text-on-secondary-container mb-2">Dispense Successful</h2>
+<p class="text-on-surface-variant mb-6 font-medium">All 4 prescribed medicines have been prepared and labeled for collection.</p>
+<div class="bg-surface-container-low rounded-lg p-4 mb-8 text-left">
+<div class="flex justify-between items-center mb-2">
+<span class="text-[10px] font-black uppercase text-on-surface-variant tracking-widest">Transaction ID</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">content_copy</span>
+</div>
+<span class="mono text-primary font-bold text-lg tracking-tight">TXN_9928341-AV</span>
+</div>
+<button class="w-full py-4 bg-gradient-to-br from-primary to-primary-container text-white rounded-full font-bold text-lg shadow-lg shadow-pink-500/30 scale-100 active:scale-95 transition-transform">
+                Done &amp; Print Receipt
+            </button>
+</div>
+</div>
+<!-- Bottom Navigation Bar (from Shared Components) -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-end px-4 pb-6 pt-2 bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl z-50 rounded-t-[2.5rem] shadow-[0_-4px_24px_rgba(233,30,140,0.08)]">
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-pink-500 transition-all scale-110 active:scale-95 duration-300" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-gradient-to-br from-pink-600 to-pink-500 text-white rounded-full p-3 mb-2 shadow-lg shadow-pink-500/30 scale-110 active:scale-95 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider mt-1">Prescriptions</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-pink-500 transition-all scale-110 active:scale-95 duration-300" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider mt-1">History</span>
+</a>
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-pink-500 transition-all scale-110 active:scale-95 duration-300" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

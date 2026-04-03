@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Prescription Detail - Aushadhi Vault</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#65394b",
+                        "on-secondary-container": "#740041",
+                        "primary-fixed-dim": "#ffb0cc",
+                        "surface-tint": "#b8006c",
+                        "on-secondary-fixed": "#3e0020",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffd9e4",
+                        "surface": "#f9f9f9",
+                        "on-background": "#1a1c1c",
+                        "inverse-on-surface": "#f1f1f1",
+                        "tertiary-container": "#996679",
+                        "on-surface-variant": "#594048",
+                        "secondary": "#a82d68",
+                        "primary-fixed": "#ffd9e4",
+                        "surface-container-low": "#f3f3f3",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container-high": "#e8e8e8",
+                        "primary": "#b30069",
+                        "on-primary-fixed-variant": "#8d0051",
+                        "surface-bright": "#f9f9f9",
+                        "outline": "#8d6f79",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#e1bdc8",
+                        "on-surface": "#1a1c1c",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e2e2e2",
+                        "tertiary": "#7d4e60",
+                        "secondary-fixed-dim": "#ffb0cc",
+                        "on-secondary-fixed-variant": "#890f50",
+                        "inverse-primary": "#ffb0cc",
+                        "surface-container": "#eeeeee",
+                        "secondary-fixed": "#ffd9e4",
+                        "surface-dim": "#dadada",
+                        "on-primary-container": "#fffbff",
+                        "on-primary-fixed": "#3e0021",
+                        "primary-container": "#df0e84",
+                        "background": "#f9f9f9",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#f2b6cb",
+                        "on-tertiary-fixed": "#330f1f",
+                        "inverse-surface": "#2f3131",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#ff73ae"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-complete { font-variation-settings: 'FILL' 1; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e1bdc8; border-radius: 10px; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-fixed">
+<!-- TopAppBar -->
+<header class="bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-sm shadow-pink-900/5">
+<div class="flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional medical doctor avatar portrait with neutral background and soft studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFnXB52evn67ZZLvVl_AnMehbCOuIse-an9V-KT2UDwuh6Gp3JVsZXe3GVv64UU8EyxJqS7Eei496pvXw6KTC98-QrSluUjUB4xEo8uHsYGPniIMzFBLBgNfB2n3d3N1eniW2-PT1IWVp4WtXftPbgXYAMJgcU0mv3ANbgTbkmyInOWiIBMZsibPM1YqC522jWPTENWRPqrjNT5Hpi4I1irmNl2Yx4ohuitTSUg8pgpGAbtzRuo2BVglSyAL_b7OmL4oec8AC2y6w"/>
+</div>
+<h1 class="text-xl font-black text-pink-800 dark:text-pink-300 tracking-tight font-headline">Aushadhi Vault</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-stone-500 hover:bg-pink-50 transition-colors p-2 rounded-full cursor-pointer">logout</span>
+</div>
+</div>
+</header>
+<main class="max-w-5xl mx-auto px-6 pt-8 pb-32">
+<!-- Metadata & Pipeline Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Metadata Card -->
+<div class="lg:col-span-5 bg-surface-container-lowest p-8 rounded-lg shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed-variant text-[10px] font-bold uppercase tracking-widest rounded-full">Official Document</span>
+<span class="text-label-md text-stone-400">#RX-8829-2024</span>
+</div>
+<h2 class="text-2xl font-bold font-headline text-on-secondary-container mb-4">Prescription Details</h2>
+<div class="space-y-4">
+<div class="flex items-start gap-4 p-4 rounded-DEFAULT bg-surface-container-low">
+<span class="material-symbols-outlined text-primary">person_4</span>
+<div>
+<p class="text-xs text-stone-500 uppercase tracking-tighter">Practitioner</p>
+<p class="font-bold text-on-surface">Dr. Ananya Sharma, MD</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 rounded-DEFAULT bg-surface-container-low">
+<span class="material-symbols-outlined text-primary">account_balance</span>
+<div>
+<p class="text-xs text-stone-500 uppercase tracking-tighter">Hospital</p>
+<p class="font-bold text-on-surface">St. Mary's Advanced Healthcare</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 rounded-DEFAULT bg-surface-container-low">
+<p class="text-xs text-stone-500 uppercase tracking-tighter">Date</p>
+<p class="font-bold text-on-surface">Oct 24, 2023</p>
+</div>
+<div class="p-4 rounded-DEFAULT bg-surface-container-low">
+<p class="text-xs text-stone-500 uppercase tracking-tighter">Reg No.</p>
+<p class="font-bold text-on-surface">KA-44129X</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Pipeline Progress -->
+<div class="lg:col-span-7 bg-surface-container-lowest p-8 rounded-lg shadow-sm flex flex-col justify-center">
+<h3 class="text-sm font-bold text-stone-400 uppercase tracking-widest mb-10">Validation Pipeline</h3>
+<div class="relative flex items-center justify-between w-full">
+<!-- Connector Line -->
+<div class="absolute h-1 bg-surface-container-high w-full top-1/2 -translate-y-1/2 z-0"></div>
+<div class="absolute h-1 bg-gradient-to-r from-primary to-secondary w-3/4 top-1/2 -translate-y-1/2 z-0"></div>
+<!-- Pipeline Steps -->
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm step-complete" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="text-[10px] font-bold text-primary uppercase">OCR</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm step-complete" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="text-[10px] font-bold text-primary uppercase">Parse</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm step-complete" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="text-[10px] font-bold text-primary uppercase">AI Validate</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-white border-4 border-primary text-primary flex items-center justify-center animate-pulse">
+<span class="material-symbols-outlined text-sm">inventory_2</span>
+</div>
+<span class="text-[10px] font-bold text-primary uppercase">Stock</span>
+</div>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-stone-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">medication</span>
+</div>
+<span class="text-[10px] font-bold text-stone-400 uppercase">Dispense</span>
+</div>
+</div>
+</div>
+</div>
+<!-- AI Validation Result Block -->
+<section class="mt-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+<div class="md:col-span-4 bg-white p-8 rounded-lg border-l-8 border-primary shadow-sm flex flex-col items-center justify-center text-center">
+<div class="relative mb-6">
+<svg class="w-32 h-32 transform -rotate-90">
+<circle class="text-surface-container-low" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="36.4" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-3xl font-black text-on-secondary-container font-headline">90%</span>
+<span class="text-[10px] uppercase font-bold text-stone-400">Trust Score</span>
+</div>
+</div>
+<div class="px-4 py-1.5 bg-green-100 text-green-700 text-xs font-bold rounded-full mb-2">High Confidence</div>
+<p class="text-sm text-stone-500 leading-relaxed">AI engine successfully verified signature and medication dosage alignment.</p>
+</div>
+<div class="md:col-span-8 bg-surface-container-low p-8 rounded-lg">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<h4 class="flex items-center gap-2 text-error font-bold text-sm uppercase tracking-widest mb-4">
+<span class="material-symbols-outlined text-sm">report</span> Issues
+                        </h4>
+<ul class="space-y-3">
+<li class="flex items-start gap-2 text-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-error mt-1.5 shrink-0"></span>
+<span>Doctor signature margin cut-off in scan.</span>
+</li>
+<li class="flex items-start gap-2 text-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-error mt-1.5 shrink-0"></span>
+<span>Missing patient weight for pediatric dosage check.</span>
+</li>
+</ul>
+</div>
+<div>
+<h4 class="flex items-center gap-2 text-amber-600 font-bold text-sm uppercase tracking-widest mb-4">
+<span class="material-symbols-outlined text-sm">warning</span> Warnings
+                        </h4>
+<ul class="space-y-3">
+<li class="flex items-start gap-2 text-sm text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0"></span>
+<span>Possible interaction between Metformin and Vitamin C.</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/20">
+<h4 class="text-xs font-bold text-stone-400 uppercase tracking-widest mb-2">AI Clinical Notes</h4>
+<p class="text-sm italic text-on-surface-variant bg-white/50 p-4 rounded-DEFAULT">
+                        "The prescription appears authentic. Dosage for Amoxicillin is at the upper limit for typical adult weight. Recommended pharmacist verbal verification of symptoms before dispensing."
+                    </p>
+</div>
+</div>
+</section>
+<!-- Medicine Table -->
+<section class="mt-8 bg-white rounded-lg shadow-sm overflow-hidden">
+<div class="p-6 border-b border-surface-container-high flex justify-between items-center">
+<h3 class="font-headline font-bold text-on-secondary-container">Medication List</h3>
+<span class="text-xs font-medium text-stone-500">3 Items Found</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-[11px] font-bold text-stone-500 uppercase tracking-wider">
+<th class="px-6 py-4">Medicine Name</th>
+<th class="px-6 py-4">Dosage</th>
+<th class="px-6 py-4">Frequency</th>
+<th class="px-6 py-4">Duration</th>
+<th class="px-6 py-4">Qty</th>
+<th class="px-6 py-4">In Stock</th>
+<th class="px-6 py-4 text-center">Approved</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high">
+<tr class="hover:bg-pink-50/30 transition-colors">
+<td class="px-6 py-5">
+<p class="font-bold text-on-surface">Amoxicillin 500mg</p>
+<p class="text-[10px] text-stone-400 uppercase">Antibiotic</p>
+</td>
+<td class="px-6 py-5 text-sm">1 Tablet</td>
+<td class="px-6 py-5 text-sm">3x Daily</td>
+<td class="px-6 py-5 text-sm">7 Days</td>
+<td class="px-6 py-5 text-sm font-bold">21</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 bg-green-50 text-green-700 text-[10px] font-bold rounded">YES</span>
+</td>
+<td class="px-6 py-5 text-center">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+</td>
+</tr>
+<tr class="hover:bg-pink-50/30 transition-colors">
+<td class="px-6 py-5">
+<p class="font-bold text-on-surface">Metformin 850mg</p>
+<p class="text-[10px] text-stone-400 uppercase">Antidiabetic</p>
+</td>
+<td class="px-6 py-5 text-sm">1 Tablet</td>
+<td class="px-6 py-5 text-sm">2x Daily</td>
+<td class="px-6 py-5 text-sm">30 Days</td>
+<td class="px-6 py-5 text-sm font-bold">60</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 bg-green-50 text-green-700 text-[10px] font-bold rounded">YES</span>
+</td>
+<td class="px-6 py-5 text-center">
+<input checked="" class="w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary/20" type="checkbox"/>
+</td>
+</tr>
+<tr class="hover:bg-pink-50/30 transition-colors">
+<td class="px-6 py-5 opacity-60">
+<p class="font-bold text-on-surface">Cough Syrup (Zyx)</p>
+<p class="text-[10px] text-stone-400 uppercase">Suppressant</p>
+</td>
+<td class="px-6 py-5 text-sm opacity-60">10ml</td>
+<td class="px-6 py-5 text-sm opacity-60">Bedtime</td>
+<td class="px-6 py-5 text-sm opacity-60">5 Days</td>
+<td class="px-6 py-5 text-sm font-bold opacity-60">1 Bottle</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 bg-red-50 text-red-700 text-[10px] font-bold rounded">NO</span>
+</td>
+<td class="px-6 py-5 text-center">
+<input class="w-5 h-5 rounded border-outline-variant text-stone-300" disabled="" type="checkbox"/>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Final Action Button -->
+<div class="mt-12 flex flex-col items-center gap-4">
+<button class="group w-full md:w-auto md:min-w-[400px] py-6 px-12 rounded-full bg-gradient-to-br from-pink-600 to-pink-500 text-white font-headline font-bold text-lg shadow-xl shadow-pink-500/30 flex items-center justify-center gap-3 hover:scale-[1.02] active:scale-95 transition-all cursor-pointer">
+<span class="material-symbols-outlined">medication_liquid</span>
+                Dispense Medicines
+            </button>
+<p class="text-xs text-stone-400">Confirm stock availability before finalizing transaction</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl border-t border-pink-100/20 shadow-[0_-4px_24px_rgba(233,30,140,0.08)] flex justify-around items-end px-4 pb-6 pt-2 rounded-t-[2.5rem]">
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-pink-500 transition-all cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider mt-1">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-gradient-to-br from-pink-600 to-pink-500 text-white rounded-full p-3 mb-2 shadow-lg shadow-pink-500/30 scale-110 active:scale-95 transition-transform duration-300 cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">description</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider hidden">Prescriptions</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-pink-500 transition-all cursor-pointer">
+<span class="material-symbols-outlined">history</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider mt-1">History</span>
+</div>
+<div class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-pink-500 transition-all cursor-pointer">
+<span class="material-symbols-outlined">person</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider mt-1">Profile</span>
+</div>
+</nav>
+</body></html>

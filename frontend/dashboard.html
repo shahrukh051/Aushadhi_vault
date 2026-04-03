@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aushadhi Vault - Patient Dashboard</title>
+<!-- Fonts: Plus Jakarta Sans & Manrope -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#65394b",
+                        "on-secondary-container": "#740041",
+                        "primary-fixed-dim": "#ffb0cc",
+                        "surface-tint": "#b8006c",
+                        "on-secondary-fixed": "#3e0020",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffd9e4",
+                        "surface": "#f9f9f9",
+                        "on-background": "#1a1c1c",
+                        "inverse-on-surface": "#f1f1f1",
+                        "tertiary-container": "#996679",
+                        "on-surface-variant": "#594048",
+                        "secondary": "#a82d68",
+                        "primary-fixed": "#ffd9e4",
+                        "surface-container-low": "#f3f3f3",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container-high": "#e8e8e8",
+                        "primary": "#b30069",
+                        "on-primary-fixed-variant": "#8d0051",
+                        "surface-bright": "#f9f9f9",
+                        "outline": "#8d6f79",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#e1bdc8",
+                        "on-surface": "#1a1c1c",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e2e2e2",
+                        "tertiary": "#7d4e60",
+                        "secondary-fixed-dim": "#ffb0cc",
+                        "on-secondary-fixed-variant": "#890f50",
+                        "inverse-primary": "#ffb0cc",
+                        "surface-container": "#eeeeee",
+                        "secondary-fixed": "#ffd9e4",
+                        "surface-dim": "#dadada",
+                        "on-primary-container": "#fffbff",
+                        "on-primary-fixed": "#3e0021",
+                        "primary-container": "#df0e84",
+                        "background": "#f9f9f9",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#f2b6cb",
+                        "on-tertiary-fixed": "#330f1f",
+                        "inverse-surface": "#2f3131",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#ff73ae"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-sm shadow-pink-900/5 flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="relative w-10 h-10 rounded-full overflow-hidden ring-2 ring-primary-fixed">
+<img alt="User Profile" data-alt="professional headshot of a smiling young woman with a clean clinical background, soft high-key lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJhaaLOzuh4XqfzFXZ2P7XQkPSJRfBumUW67bvZAljmWfff53PJcxTRq2iWo58WT7V0ZORte_GpNWrF806jWEVXBzDid6053sf-MmS0XnEzncDx9QvoQk9XjvPqlkiN4meL6TmunX9z2Ybemzh-0g05HFTD54lUiWxi_du5_1XPATunSO4OObrUrBhAHYHJWW3x1iqdwHCK_9SUge_KY0uKVewiWhLfKoMfwDE_VbLsTJ1Hgr7z25MNZ1b8Zl75cdiJsF6s-9G4Tc"/>
+</div>
+<div>
+<p class="text-xs text-stone-500 font-medium">Welcome back 👋</p>
+<h1 class="text-pink-800 dark:text-pink-300 tracking-tight text-xl font-black font-headline">Aushadhi Vault</h1>
+</div>
+</div>
+<button onclick="logout()" class="hover:bg-pink-50 dark:hover:bg-pink-900/20 transition-colors p-2 rounded-full scale-95 active:scale-90 duration-200">
+<span class="material-symbols-outlined text-stone-500 dark:text-stone-400">logout</span>
+</button>
+</header>
+<main class="max-w-7xl mx-auto px-6 pt-8 space-y-10">
+<!-- Stats Row -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 overflow-x-auto pb-4">
+<!-- Total Prescriptions -->
+<div class="bg-surface-container-lowest p-6 rounded-DEFAULT border-t-4 border-primary shadow-sm flex flex-col gap-1 min-w-[200px]">
+<span class="text-on-surface-variant text-sm font-medium">Total Prescriptions</span>
+<span id="stat-total" class="text-on-secondary-container text-3xl font-bold font-headline">0</span>
+</div>
+<!-- Medicines Dispensed -->
+<div class="bg-surface-container-lowest p-6 rounded-DEFAULT border-t-4 border-primary shadow-sm flex flex-col gap-1 min-w-[200px]">
+<span class="text-on-surface-variant text-sm font-medium">Medicines Dispensed</span>
+<span id="stat-dispensed" class="text-on-secondary-container text-3xl font-bold font-headline">0</span>
+</div>
+<!-- Pending Prescriptions -->
+<div class="bg-surface-container-lowest p-6 rounded-DEFAULT border-t-4 border-primary shadow-sm flex flex-col gap-1 min-w-[200px]">
+<span class="text-on-surface-variant text-sm font-medium">Pending Prescriptions</span>
+<span id="stat-pending" class="text-on-secondary-container text-3xl font-bold font-headline">0</span>
+</div>
+<!-- Last Visit Date -->
+<div class="bg-surface-container-lowest p-6 rounded-DEFAULT border-t-4 border-primary shadow-sm flex flex-col gap-1 min-w-[200px]">
+<span class="text-on-surface-variant text-sm font-medium">Last Visit Date</span>
+<span class="text-on-secondary-container text-2xl font-bold font-headline">Oct 12, 2023</span>
+</div>
+</section>
+<!-- Main Content Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left: Recent Prescriptions Table (2/3) -->
+<section class="lg:col-span-2 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="text-on-secondary-container text-2xl font-bold font-headline tracking-tight">Recent Prescriptions</h2>
+<button class="text-primary font-bold text-sm hover:underline">View All</button>
+</div>
+<div class="bg-surface-container-lowest rounded-lg overflow-hidden shadow-sm border border-outline-variant/15">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low text-on-surface-variant text-xs font-bold uppercase tracking-wider">
+<tr>
+<th class="px-6 py-4">Date</th>
+<th class="px-6 py-4">Doctor</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Action</th>
+</tr>
+</thead>
+<tbody id="rx-table" class="divide-y divide-surface-container">
+<!-- Populated by JS -->
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Right: Upload Section (1/3) -->
+<section class="space-y-4">
+<h2 class="text-on-secondary-container text-2xl font-bold font-headline tracking-tight">Quick Upload</h2>
+<div class="bg-surface-container-lowest p-8 rounded-lg border-2 border-dashed border-primary/30 flex flex-col items-center justify-center text-center group cursor-pointer hover:border-primary transition-all duration-300">
+<div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">upload_file</span>
+</div>
+<h3 class="text-on-surface font-bold text-lg mb-1">Upload Prescription</h3>
+<p class="text-on-surface-variant text-sm mb-6">Drop image or click to upload PDF/JPG</p>
+<div class="flex gap-4 w-full">
+<div class="flex-1 p-3 bg-surface-container-low rounded-DEFAULT flex flex-col items-center gap-1 hover:bg-primary-fixed/30 transition-colors">
+<span class="material-symbols-outlined text-primary">camera_alt</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">Camera</span>
+</div>
+<div class="flex-1 p-3 bg-surface-container-low rounded-DEFAULT flex flex-col items-center gap-1 hover:bg-primary-fixed/30 transition-colors">
+<span class="material-symbols-outlined text-primary">attach_file</span>
+<span class="text-[10px] font-bold uppercase tracking-wider">File</span>
+</div>
+</div>
+<input type="file" id="rx-file" style="display: none;" onchange="uploadRx(event)"/>
+<button onclick="document.getElementById('rx-file').click()" class="mt-8 w-full py-4 bg-gradient-to-br from-primary to-primary-container text-white rounded-full font-bold shadow-lg shadow-pink-500/30 scale-100 active:scale-95 transition-all">
+                        Select Prescription
+                    </button>
+</div>
+<!-- AI Insight Pulse (Specialized Component) -->
+<div class="bg-white/40 p-5 rounded-lg border border-primary-fixed/40 backdrop-blur-md relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-fixed/20 blur-2xl rounded-full -mr-12 -mt-12"></div>
+<div class="flex items-start gap-3 relative z-10">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<div>
+<p class="text-primary font-bold text-sm">AI Health Insight</p>
+<p class="text-on-surface-variant text-xs leading-relaxed mt-1">
+                                Your next refill for <span class="font-bold">Lisinopril</span> is due in 3 days. Would you like to schedule a pickup?
+                            </p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-end px-4 pb-6 pt-2 bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl z-50 rounded-t-[2.5rem] border-t border-pink-100/20 shadow-[0_-4px_24px_rgba(233,30,140,0.08)]">
+<!-- Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center bg-gradient-to-br from-pink-600 to-pink-500 text-white rounded-full p-3 mb-2 shadow-lg shadow-pink-500/30 scale-110 active:scale-95 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider mt-1 hidden md:block">Dashboard</span>
+</a>
+<!-- Prescriptions -->
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-pink-500 transition-all scale-110 active:scale-95 duration-300" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider mt-1 hidden md:block">Prescriptions</span>
+</a>
+<!-- History -->
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-pink-500 transition-all scale-110 active:scale-95 duration-300" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider mt-1 hidden md:block">History</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-pink-500 transition-all scale-110 active:scale-95 duration-300" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider mt-1 hidden md:block">Profile</span>
+</a>
+</nav>
+<script>
+    const user = JSON.parse(localStorage.getItem('user'));
+    if(!user) window.location.href = 'index.html';
+
+    function logout() {
+        localStorage.removeItem('user');
+        window.location.href = 'index.html';
+    }
+
+    async function loadData() {
+        try {
+            const res = await fetch(`http://localhost:8000/api/prescription/user/${user.id}`);
+            const data = await res.json();
+            
+            const table = document.getElementById('rx-table');
+            table.innerHTML = '';
+
+            let dispensed = 0;
+            let pending = 0;
+
+            data.forEach(rx => {
+                if (rx.is_dispensed) dispensed++;
+                if (rx.ai_validation_status === 'manual_review' || rx.ai_validation_status === 'pending') pending++;
+
+                const statusColor = rx.ai_validation_status === 'approved' ? 'bg-green-100 text-green-800' :
+                                  rx.ai_validation_status === 'rejected' ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800';
+                
+                const actionBtn = (!rx.is_dispensed && rx.ai_validation_status === 'approved') 
+                    ? `<button onclick="dispense(${rx.id})" class="text-primary hover:text-secondary font-bold text-sm">Dispense</button>` 
+                    : `<button disabled class="text-gray-400 font-bold text-sm cursor-not-allowed">Dispense</button>`;
+
+                table.innerHTML += `
+                    <tr class="hover:bg-surface-container-low/50 transition-colors">
+                        <td class="px-6 py-5 font-medium text-sm">${new Date(rx.prescription_date).toLocaleDateString()}</td>
+                        <td class="px-6 py-5 text-sm">${rx.doctor_name || 'N/A'}</td>
+                        <td class="px-6 py-5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold ${statusColor}">${rx.ai_validation_status}</span></td>
+                        <td class="px-6 py-5 text-right">${actionBtn}</td>
+                    </tr>
+                `;
+            });
+
+            document.getElementById('stat-total').innerText = data.length;
+            document.getElementById('stat-dispensed').innerText = dispensed;
+            document.getElementById('stat-pending').innerText = pending;
+
+            if (data.length === 0) {
+                table.innerHTML = `<tr><td colspan="4" class="text-center py-6 text-gray-500">No prescriptions found.</td></tr>`;
+            }
+        } catch (e) {
+            console.error(e);
+        }
+    }
+
+    function dispense(rxId) {
+        localStorage.setItem('dispense_rx_id', rxId);
+        window.location.href = 'dispense.html';
+    }
+
+    async function uploadRx(event) {
+        const file = event.target.files[0];
+        if(!file) return;
+
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("user_id", user.id);
+
+        try {
+            const res = await fetch('http://localhost:8000/api/prescription/upload', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+            if (res.ok) {
+                // Navigate to the details page which will do the processing animation
+                localStorage.setItem('current_rx', JSON.stringify(data.prescription));
+                window.location.href = 'prescription.html';
+            } else {
+                alert(data.detail);
+            }
+        } catch (err) {
+            alert("Error uploading prescription");
+        }
+    }
+    loadData();
+</script>
+</body></html>

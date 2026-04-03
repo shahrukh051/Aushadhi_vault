@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aushadhi Vault - Transaction History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#65394b",
+                        "on-secondary-container": "#740041",
+                        "primary-fixed-dim": "#ffb0cc",
+                        "surface-tint": "#b8006c",
+                        "on-secondary-fixed": "#3e0020",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffd9e4",
+                        "surface": "#f9f9f9",
+                        "on-background": "#1a1c1c",
+                        "inverse-on-surface": "#f1f1f1",
+                        "tertiary-container": "#996679",
+                        "on-surface-variant": "#594048",
+                        "secondary": "#a82d68",
+                        "primary-fixed": "#ffd9e4",
+                        "surface-container-low": "#f3f3f3",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e2e2e2",
+                        "surface-container-high": "#e8e8e8",
+                        "primary": "#b30069",
+                        "on-primary-fixed-variant": "#8d0051",
+                        "surface-bright": "#f9f9f9",
+                        "outline": "#8d6f79",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#e1bdc8",
+                        "on-surface": "#1a1c1c",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e2e2e2",
+                        "tertiary": "#7d4e60",
+                        "secondary-fixed-dim": "#ffb0cc",
+                        "on-secondary-fixed-variant": "#890f50",
+                        "inverse-primary": "#ffb0cc",
+                        "surface-container": "#eeeeee",
+                        "secondary-fixed": "#ffd9e4",
+                        "surface-dim": "#dadada",
+                        "on-primary-container": "#fffbff",
+                        "on-primary-fixed": "#3e0021",
+                        "primary-container": "#df0e84",
+                        "background": "#f9f9f9",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#fffbff",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed-dim": "#f2b6cb",
+                        "on-tertiary-fixed": "#330f1f",
+                        "inverse-surface": "#2f3131",
+                        "on-error": "#ffffff",
+                        "secondary-container": "#ff73ae"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl docked full-width top-0 sticky z-50 shadow-sm shadow-pink-900/5 flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed overflow-hidden flex items-center justify-center">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="Professional portrait of a healthcare administrator in a clean clinical setting, soft natural lighting, high-end medical professional look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-Q7TZlm77J7iV4XFM0ISIcBW17OuXaGiJ2LeDEag-gzccxJEbvawjF8schh13xuWhbdfdYpBT0xEz98nHdSs1PeFoQHvF9uhN7-QUSjrvyvm1kEh_UIQzd2AikAwaaxmEGe-pgMHh9kYBmIb_Kk0atGDviL56M_5Stn5PaNOXPJI7CBD7K0TspdPoHpcTl-KVEdAmWmT3DkN3IN6G7lzzpHjekOn4OHZ8enhI_t_ExqXm1G8IZJVEtQXCp5h6hO5wDqlkJ30AUVc"/>
+</div>
+<span class="text-xl font-black text-pink-800 dark:text-pink-300 tracking-tight">Aushadhi Vault</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-stone-500 dark:text-stone-400 hover:bg-pink-50 dark:hover:bg-pink-900/20 p-2 rounded-full transition-colors active:scale-90">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+</button>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 pt-8 space-y-8">
+<!-- Header & Action Row -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h1 class="text-4xl font-extrabold text-on-secondary-container tracking-tight">Transaction History</h1>
+<p class="text-on-surface-variant mt-1">Audit log for all automated medicine dispensations.</p>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-6 py-3 rounded-full font-bold shadow-lg shadow-pink-500/20 flex items-center gap-2 hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]" data-icon="file_download">file_download</span>
+                Export CSV
+            </button>
+</div>
+<!-- Filters Section -->
+<section class="bg-surface-container-low p-6 rounded-lg space-y-4">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div class="space-y-1.5">
+<label class="text-[12px] font-bold text-primary px-1">DATE RANGE</label>
+<div class="bg-surface-container-lowest border border-outline-variant/15 px-4 py-2.5 rounded-full flex items-center gap-3">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="calendar_today">calendar_today</span>
+<span class="text-sm">Oct 01 - Oct 14, 2023</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[12px] font-bold text-primary px-1">STATUS</label>
+<div class="bg-surface-container-lowest border border-outline-variant/15 px-4 py-2.5 rounded-full flex items-center justify-between">
+<span class="text-sm">All Statuses</span>
+<span class="material-symbols-outlined text-stone-400" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-[12px] font-bold text-primary px-1">USER</label>
+<div class="bg-surface-container-lowest border border-outline-variant/15 px-4 py-2.5 rounded-full flex items-center justify-between">
+<span class="text-sm">All Operators</span>
+<span class="material-symbols-outlined text-stone-400" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+<div class="flex items-end">
+<button class="w-full bg-surface-container-high text-on-secondary-container h-[46px] rounded-full font-bold hover:bg-outline-variant/20 transition-colors">
+                        Apply Filters
+                    </button>
+</div>
+</div>
+</section>
+<!-- Log Table Section -->
+<section class="bg-surface-container-lowest rounded-lg overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high">
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">ID</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">User</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">Medicines</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest text-center">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest text-center">HW</th>
+<th class="px-6 py-4 text-xs font-bold text-on-surface-variant uppercase tracking-widest">Time</th>
+<th class="px-6 py-4"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- Table Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5 font-mono text-xs text-primary">TX-902...51</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-pink-100 flex items-center justify-center text-[10px] font-bold text-pink-700">JS</div>
+<span class="text-sm font-medium">Jane Smith</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm">Atorvastatin (20mg), Metformin</span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="bg-emerald-100 text-emerald-700 text-[10px] font-extrabold px-2 py-1 rounded-full uppercase">Success</span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="material-symbols-outlined text-emerald-500" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">14:22:10</td>
+<td class="px-6 py-5">
+<span class="material-symbols-outlined text-stone-300" data-icon="chevron_right">chevron_right</span>
+</td>
+</tr>
+<!-- Expanded Row Container -->
+<tr class="bg-pink-50/30">
+<td class="p-0" colspan="7">
+<div class="p-6 border-l-4 border-primary bg-gradient-to-r from-pink-50/50 to-transparent">
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Detail Card 1: Dispensed Items -->
+<div class="flex-1 bg-surface-container-lowest p-5 rounded-lg shadow-sm border border-pink-100/30">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="pill">pill</span>
+<h3 class="font-bold text-on-secondary-container">Dispensed Items</h3>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center pb-2 border-b border-surface-container">
+<div>
+<p class="text-sm font-bold">Atorvastatin 20mg</p>
+<p class="text-xs text-on-surface-variant">Batch: #990-AX</p>
+</div>
+<p class="font-mono text-primary font-bold">Qty: 02</p>
+</div>
+<div class="flex justify-between items-center pb-2 border-b border-surface-container">
+<div>
+<p class="text-sm font-bold">Metformin 500mg</p>
+<p class="text-xs text-on-surface-variant">Batch: #112-BT</p>
+</div>
+<p class="font-mono text-primary font-bold">Qty: 01</p>
+</div>
+</div>
+</div>
+<!-- Detail Card 2: Sensor Pulse -->
+<div class="flex-1 bg-surface-container-lowest p-5 rounded-lg shadow-sm border border-pink-100/30 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full -mr-8 -mt-8"></div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="sensors">sensors</span>
+<h3 class="font-bold text-on-secondary-container">Sensor Telemetry</h3>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-3 bg-surface-container-low rounded">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-tighter">Tray Pressure</p>
+<p class="text-lg font-black text-on-secondary-container">1.28 <span class="text-xs font-normal">psi</span></p>
+</div>
+<div class="p-3 bg-surface-container-low rounded">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-tighter">Optical Confirm</p>
+<p class="text-lg font-black text-on-secondary-container text-emerald-600">PASS</p>
+</div>
+<div class="p-3 bg-surface-container-low rounded">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-tighter">Internal Temp</p>
+<p class="text-lg font-black text-on-secondary-container">21.4 <span class="text-xs font-normal">°C</span></p>
+</div>
+<div class="p-3 bg-surface-container-low rounded">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold tracking-tighter">Latent Delay</p>
+<p class="text-lg font-black text-on-secondary-container">420 <span class="text-xs font-normal">ms</span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- Table Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5 font-mono text-xs text-primary">TX-884...12</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-pink-100 flex items-center justify-center text-[10px] font-bold text-pink-700">MK</div>
+<span class="text-sm font-medium">Mike Kowalski</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm">Lisinopril (10mg)</span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="bg-amber-100 text-amber-700 text-[10px] font-extrabold px-2 py-1 rounded-full uppercase">Refilled</span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="material-symbols-outlined text-stone-300" data-icon="sync">sync</span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">12:15:45</td>
+<td class="px-6 py-5">
+<span class="material-symbols-outlined text-stone-300" data-icon="chevron_right">chevron_right</span>
+</td>
+</tr>
+<!-- Table Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5 font-mono text-xs text-primary">TX-771...90</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-pink-100 flex items-center justify-center text-[10px] font-bold text-pink-700">AD</div>
+<span class="text-sm font-medium">Alice Doe</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm">Amoxicillin (500mg)</span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="bg-emerald-100 text-emerald-700 text-[10px] font-extrabold px-2 py-1 rounded-full uppercase">Success</span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="material-symbols-outlined text-emerald-500" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">10:05:22</td>
+<td class="px-6 py-5">
+<span class="material-symbols-outlined text-stone-300" data-icon="chevron_right">chevron_right</span>
+</td>
+</tr>
+<!-- Table Row 4 (Error State) -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-5 font-mono text-xs text-primary">TX-654...22</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-pink-100 flex items-center justify-center text-[10px] font-bold text-pink-700">JS</div>
+<span class="text-sm font-medium">Jane Smith</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="text-sm">Ibuprofen (400mg)</span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="bg-error-container text-error text-[10px] font-extrabold px-2 py-1 rounded-full uppercase">Failure</span>
+</td>
+<td class="px-6 py-5 text-center">
+<span class="material-symbols-outlined text-error" data-icon="error" style="font-variation-settings: 'FILL' 1;">error</span>
+</td>
+<td class="px-6 py-5 text-sm text-on-surface-variant">09:12:01</td>
+<td class="px-6 py-5">
+<span class="material-symbols-outlined text-stone-300" data-icon="chevron_right">chevron_right</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination-ish Footer -->
+<div class="bg-surface-container-high px-6 py-4 flex justify-between items-center">
+<span class="text-xs font-bold text-on-surface-variant">SHOWING 25 OF 1,402 LOGS</span>
+<div class="flex gap-2">
+<button class="w-8 h-8 rounded-full border border-outline-variant/30 flex items-center justify-center hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs">1</button>
+<button class="w-8 h-8 rounded-full hover:bg-white transition-colors flex items-center justify-center text-xs">2</button>
+<button class="w-8 h-8 rounded-full hover:bg-white transition-colors flex items-center justify-center text-xs">3</button>
+<button class="w-8 h-8 rounded-full border border-outline-variant/30 flex items-center justify-center hover:bg-white transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-white/80 dark:bg-stone-900/80 backdrop-blur-xl rounded-t-[2.5rem] shadow-[0_-4px_24px_rgba(233,30,140,0.08)] border-t border-pink-100/20 flex justify-around items-end px-4 pb-6 pt-2">
+<!-- Dashboard -->
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-pink-500 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider mt-1">Dashboard</span>
+</a>
+<!-- Prescriptions -->
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-pink-500 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider mt-1">Prescriptions</span>
+</a>
+<!-- History (ACTIVE) -->
+<a class="flex flex-col items-center justify-center bg-gradient-to-br from-pink-600 to-pink-500 text-white rounded-full p-3 mb-2 shadow-lg shadow-pink-500/30 scale-110 active:scale-95 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="history" style="font-variation-settings: 'FILL' 1;">history</span>
+<!-- Label hidden for active circle style per common bottom bar trends, but can be added if needed -->
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-stone-400 dark:text-stone-500 p-2 hover:text-pink-500 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-manrope text-[11px] font-semibold uppercase tracking-wider mt-1">Profile</span>
+</a>
+</nav>
+<!-- Extra visual fluff for 'Sanctuary' aesthetic -->
+<div class="fixed top-1/4 right-0 w-96 h-96 bg-primary-fixed opacity-10 rounded-full blur-[100px] -z-10"></div>
+<div class="fixed bottom-1/4 left-0 w-72 h-72 bg-secondary-fixed opacity-10 rounded-full blur-[80px] -z-10"></div>
+</body></html>
